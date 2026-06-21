@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Restore
+        run: dotnet restore CommerceOps.sln
+
+      - name: Build
+        run: dotnet build CommerceOps.sln --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test CommerceOps.sln --configuration Release --no-build --logger trx
