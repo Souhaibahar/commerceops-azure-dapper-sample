@@ -1,0 +1,13 @@
+bin/
+obj/
+.vs/
+.vscode/
+TestResults/
+*.user
+*.suo
+*.log
+.env
+.agents/
+.codex/
+appsettings.Local.json
+src/**/local.settings.json
